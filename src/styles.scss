@@ -63,3 +63,54 @@ select {
     color: #102d59;
   }
 }
+
+/* =====================================
+   GLOBAL SELECT BORDER
+===================================== */
+
+:root {
+  --select-border-color: #e5eaf0;
+  --select-border-hover: #d5dce5;
+  --select-border-focus: #b8c7da;
+}
+
+/* Angular Material mat-select */
+.mat-mdc-form-field.mat-form-field-appearance-outline {
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--select-border-color) !important;
+    border-width: 1px !important;
+  }
+
+  &:hover:not(.mat-focused) {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--select-border-hover) !important;
+    }
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--select-border-focus) !important;
+    }
+  }
+}
+
+/* Native HTML select */
+select {
+  border: 1px solid var(--select-border-color);
+
+  &:hover {
+    border-color: var(--select-border-hover);
+  }
+
+  &:focus {
+    border-color: var(--select-border-focus);
+    outline: none;
+  }
+}
