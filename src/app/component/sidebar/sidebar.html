@@ -1,0 +1,67 @@
+<div class="layout">
+  <aside class="sidebar">
+    <!-- LOGO -->
+    <div class="sidebar-header">
+      <img src="/images/logo/cpf-logo.svg" alt="CPF" class="cpf-logo" />
+    </div>
+    <mat-divider class="sidebar-divider"> </mat-divider>
+    <!-- MENU -->
+    <div class="sidebar-body">
+      <div class="menu-section-title">OVERVIEW</div>
+
+      <nav class="menu-list">
+        <a
+          *ngFor="let item of menuItems"
+          class="menu-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+        >
+          <mat-icon class="menu-icon">
+            {{ item.icon }}
+          </mat-icon>
+
+          <span class="menu-label">
+            {{ item.label }}
+          </span>
+        </a>
+      </nav>
+    </div>
+    <div class="version">
+      <span>Version</span>
+      <span>1.1.1.1</span>
+    </div>
+    <mat-divider class="sidebar-divider"> </mat-divider>
+    <div class="sidebar-footer">
+      <img src="/images/logo/XTEN-logo.svg" alt="TENTECH" class="tentech-logo" />
+    </div>
+  </aside>
+  <div class="main">
+    <!-- NAVBAR -->
+    <header class="navbar">
+     <span class="page-title">
+        {{ pageTitle }}
+      </span>
+
+      <div class="navbar-right">
+        <div class="system-status">System Running</div>
+
+        <span class="date-time">
+        {{ currentDateTime() }}
+        </span>
+
+        <mat-divider vertical class="navbar-divider"></mat-divider>
+        <div class="avatar-box">
+           <div class="avatar">A</div>
+           <button mat-icon-button type="button" class="button-more">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= PAGE ================= -->
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,603 @@
+.overview {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.page-header-icon {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 5px;
+
+  background: #102d59;
+  color: #ffffff;
+}
+
+.page-header-icon mat-icon {
+  font-size: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 600;
+
+  color: #0D254D;
+}
+
+.page-header p {
+  margin: 2px 0 0;
+
+  font-size: 13px;
+
+  color: #64748B;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+  background: #ffffff;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+
+  box-sizing: border-box;
+  padding: 16px;
+}
+
+
+/* =========================================
+   TOP
+========================================= */
+
+.top-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+
+  gap: 12px;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   DISPENSER
+========================================= */
+
+.dispenser-card {
+  padding: 16px;
+}
+
+.dispenser-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 3px 10px;
+
+  margin-left: 5px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status.open {
+  background: #21B861;
+  color: #FFFFFF;
+}
+
+.status.closed {
+  background: #edf1f5;
+  color: #50627a;
+}
+
+
+/* =========================================
+   TANK
+========================================= */
+
+.tank-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 2px;
+
+  margin-bottom: 10px;
+}
+
+.tank-tabs div {
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #102d59;
+  color: #ffffff;
+
+  border-radius: 4px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.machine-area {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  max-height: 300px;
+}
+
+.machine-image {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  top: 80px;
+}
+
+.sensor-list {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 5px;
+
+  z-index: 10;
+
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+.sensor-card {
+  min-width: 0;
+  height: 76px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 8px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sensor-name {
+  font-size: 12px;
+  color: #3b82f6;
+  height: 25px;
+}
+
+.sensor-card small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.sensor-card strong {
+  font-size: 24px;
+  color: #3182ce;
+}
+
+.sensor-card.critical .sensor-name,
+.sensor-card.critical strong {
+  color: #ef4444;
+}
+
+.sensor-card.warning .sensor-name,
+.sensor-card.warning strong {
+  color: #f59e0b;
+}
+
+
+/* =========================================
+   THERMAL
+========================================= */
+
+.thermal-card {
+  padding: 16px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #102d59;
+
+  font-size: 11px;
+}
+
+.card-title mat-icon {
+  width: 16px;
+  height: 16px;
+
+  font-size: 16px;
+}
+
+.temperature-block {
+  padding: 20px 0;
+}
+
+.temperature-block > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.temperature-block strong {
+  display: block;
+
+  font-size: 56px;
+  line-height: 1;
+}
+
+.before-temp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #ef4444;
+
+  font-size: 34px;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #ef4444;
+  }
+}
+
+.after-temp {
+  color: #10b981;
+}
+
+.comparison {
+  margin-top: 16px;
+}
+
+.comparison-title {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.comparison-item {
+  margin-top: 10px;
+}
+
+.comparison-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 4px;
+
+  font-size: 11px;
+  color: #64748b;
+}
+
+.before-value {
+  color: #ef4444;
+}
+
+.after-value {
+  color: #10b981;
+}
+
+mat-progress-bar {
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-before {
+  --mat-progress-bar-active-indicator-color: #ef4444;
+  --mat-progress-bar-track-color: #F2F2F5;
+}
+
+.progress-after {
+  --mat-progress-bar-active-indicator-color: #10b981;
+  --mat-progress-bar-track-color: #F2F2F5;
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.summary-card {
+  min-height: 54px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 0 10px;
+    font-size: 11px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.summary-item:first-child {
+  padding-left: 0;
+}
+
+.summary-item:last-child {
+  border-right: 0;
+}
+
+.summary-item > span:first-child {
+  margin-bottom: 3px;
+
+  font-size: 11px;
+  color: #64748B;
+}
+
+.summary-item strong {
+  font-size: 24px;
+
+  color: #102d59;
+}
+
+.green {
+  color: #10b981 !important;
+}
+
+.blue {
+  color: #3b82f6 !important;
+}
+
+
+.ice-status-open{
+  width: 50px;
+  background: #10B9811A;
+  color: #21B861;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ice-status-close{
+  width: 50px;
+  background: #F1F5F9;
+  color: #64748B;
+  text-align: center;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.notification-card {
+  margin-top: 14px;
+
+  padding: 16px;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.notification-title {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: #102d59;
+
+  font-size: 14px;
+}
+
+.notification-title mat-icon {
+  width: 20px;
+  height: 20px;
+
+  font-size: 20px;
+}
+
+.view-all {
+  display: flex;
+  align-items: center;
+
+  border: 0;
+  background: transparent;
+
+  color: #3b82f6;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.view-all mat-icon {
+  width: 16px;
+  height: 16px;
+
+  font-size: 16px;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: 12px;
+}
+
+thead {
+  background: #f7f9fc;
+}
+
+th {
+  padding: 7px 9px;
+
+  text-align: left;
+
+  color: #64748B;
+
+  font-weight: 600;
+}
+
+td {
+  padding: 7px 9px;
+
+  color: #1e293b;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.level,
+.ack-status {
+  display: inline-block;
+
+  padding: 4px 8px;
+
+  border-radius: 3px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.level.critical {
+  background: #feecec;
+  color: #ef4444;
+}
+
+.level.warning {
+  background: #fff4dc;
+  color: #f59e0b;
+}
+
+.level.info {
+  background: #e8f1ff;
+  color: #3b82f6;
+}
+
+.ack-status {
+  background: #e1f8ef;
+  color: #10b981;
+}
+
+.ack-status.unacknowledged {
+  background: #feecec;
+  color: #ef4444;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr.critical-row {
+  background-color: #f3c3c327;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .top-section {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sensor-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

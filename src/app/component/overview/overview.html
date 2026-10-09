@@ -1,0 +1,217 @@
+<div class="overview">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-icon">
+      <mat-icon>dashboard</mat-icon>
+    </div>
+
+    <div>
+      <h1>Overview</h1>
+      <p>Line 2 – AI Ice Control System</p>
+    </div>
+  </div>
+
+  <!-- TOP CONTENT -->
+  <div class="top-section">
+    <!-- ICE DISPENSER -->
+    <section class="card dispenser-card">
+      <div class="dispenser-header">
+        <div>
+          <strong>Ice Dispenser D1</strong>
+
+          <span class="status open"> D1 : OPEN </span>
+        </div>
+
+        <div>
+          <strong>Ice Dispenser D2</strong>
+
+          <span class="status closed"> D2 : CLOSED </span>
+        </div>
+      </div>
+
+      <div class="tank-tabs">
+        <div>Tank 1 (D1)</div>
+        <div>Tank 2 (D2)</div>
+      </div>
+
+      <!-- MACHINE IMAGE -->
+      <div class="machine-area">
+        <img src="/images/picture/ice-machine.png" class="machine-image" alt="Ice Dispenser" />
+
+        <!-- TEMPERATURE -->
+        <div class="sensor-list">
+          <div *ngFor="let sensor of sensors" class="sensor-card" [ngClass]="sensor.status">
+            <span class="sensor-name">
+              {{ sensor.name }}
+            </span>
+
+            @if (sensor.description) {
+            <small>
+                {{ sensor.description }}
+            </small>
+            }
+
+            <strong> {{ sensor.temperature }}°C </strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THERMAL CAMERA -->
+    <section class="card thermal-card">
+      <div class="card-title">
+         <img src="/images/icon/camera.png" width="20" height="20" alt="Ice Dispenser" />
+        <strong style="font-size: 16px;">Thermal Camera</strong>
+      </div>
+
+      <div class="temperature-block">
+        <span>Before Line</span>
+
+        <strong class="before-temp">
+            34.0°C
+        </strong>
+        </div>
+
+      <mat-divider style="border: 1px solid #E2E8F0;"></mat-divider>
+
+      <div class="temperature-block">
+        <span>After Line</span>
+
+        <strong class="after-temp"> 4.0°C </strong>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="comparison">
+        <span class="comparison-title">
+            Temperature Comparison
+        </span>
+
+        <!-- Before -->
+        <div class="comparison-item">
+            <div class="comparison-label">
+            <span>Before</span>
+            <strong class="before-value">34.0°C</strong>
+            </div>
+
+            <mat-progress-bar
+            class="progress-before"
+            mode="determinate"
+            [value]="100">
+            </mat-progress-bar>
+        </div>
+
+  <!-- After -->
+  <div class="comparison-item">
+    <div class="comparison-label">
+      <span>After</span>
+      <strong class="after-value">4.0°C</strong>
+    </div>
+
+    <mat-progress-bar
+      class="progress-after"
+      mode="determinate"
+      [value]="12">
+    </mat-progress-bar>
+  </div>
+</div>
+    </section>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-grid">
+    <section class="summary-card">
+      <div class="summary-item">
+        <span>Target Temp (Avg)</span>
+        <strong>3.0°C</strong>
+      </div>
+
+      <div class="summary-item">
+        <span>Current Avg</span>
+        <strong class="green">2.7°C</strong>
+      </div>
+
+      <div class="summary-item">
+        <span>Ice Status</span>
+        <span class="ice-status-open">OPEN</span>
+      </div>
+    </section>
+
+    <section class="summary-card">
+      <div class="summary-item">
+        <span>Target Temp (Avg)</span>
+        <strong>3.0°C</strong>
+      </div>
+
+      <div class="summary-item">
+        <span>Current Avg</span>
+        <strong class="blue">2.9°C</strong>
+      </div>
+
+      <div class="summary-item">
+        <span>Ice Status</span>
+        <span class="ice-status-close">CLOSED</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <section class="card notification-card">
+    <div class="notification-header">
+      <div class="notification-title">
+        <mat-icon>notifications_none</mat-icon>
+        <strong>Recent Notifications</strong>
+      </div>
+
+      <button type="button" class="view-all">
+        View All
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Level</th>
+          <th>Event</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of notifications; track $index) {
+            <tr
+            [class.critical-row]="item.level === 'Critical'"
+            >
+            <td>
+                {{ item.time }}
+            </td>
+
+            <td>
+                <span
+                class="level"
+                [ngClass]="item.level.toLowerCase()"
+                >
+                {{ item.level }}
+                </span>
+            </td>
+
+            <td>
+                {{ item.event }}
+            </td>
+
+            <td>
+                <span
+                class="ack-status"
+                [class.unacknowledged]="item.status === 'Unacknowledged'"
+                >
+                {{ item.status }}
+                </span>
+            </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+  </section>
+</div>

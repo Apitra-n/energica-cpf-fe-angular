@@ -1,0 +1,358 @@
+<div class="report-page">
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="header-left">
+      <div class="page-header-icon">
+        <mat-icon>description</mat-icon>
+      </div>
+
+      <div>
+        <h1>Report</h1>
+        <p>Performance Summary</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="date-range-display">
+        <mat-icon>calendar_today</mat-icon>
+        <span>24 Sep 2026 00:00 – 24 Sep 2026 23:59</span>
+      </div>
+
+      <button type="button" class="generate-button" (click)="generateReport()">
+        <mat-icon>download</mat-icon>
+        Generate Report
+      </button>
+    </div>
+  </div>
+
+  <!-- REPORT TABS -->
+  <div class="report-tabs">
+    @for (tab of tabs; track tab.name) {
+      <button
+        type="button"
+        class="report-tab"
+        [class.active]="activeTab === tab.name"
+        (click)="selectTab(tab.name)"
+      >
+        <mat-icon>{{ tab.icon }}</mat-icon>
+        {{ tab.name }}
+      </button>
+    }
+  </div>
+
+  <!-- KPI SUMMARY -->
+  <section class="kpi-card">
+    <div class="kpi-section water-kpi">
+      <div class="kpi-label">
+        <strong>Water Temp</strong>
+        <small style="color: #0875E1;">10 Total Points</small>
+      </div>
+
+      <div class="kpi-values">
+        <div>
+          <small>AVG</small>
+          <strong class="blue-text">2.7°C</strong>
+        </div>
+        <div>
+          <small>MAX</small>
+          <strong class="red-text">6.8°C</strong>
+        </div>
+        <div>
+          <small>MIN</small>
+          <strong class="blue-text">1.9°C</strong>
+        </div>
+      </div>
+
+      <div></div>
+    </div>
+
+    <div class="kpi-section chicken-kpi">
+      <div class="kpi-label">
+        <strong>Chicken Temp</strong>
+        <small>Pre / Post Line</small>
+      </div>
+
+      <div class="kpi-values">
+        <div>
+          <small>BEFORE (AVG)</small>
+          <strong class="red-text">33.8°C</strong>
+        </div>
+        <div>
+          <small>AFTER (AVG)</small>
+          <strong class="blue-text">4.1°C</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-section ice-kpi">
+      <div class="kpi-label">
+        <strong>Ice Release</strong>
+        <small class="green-text">Normal Release</small>
+      </div>
+
+      <div class="kpi-values">
+        <div>
+          <small>D1 TANK 1</small>
+          <strong class="green-text">18 Times <span>(42 Min)</span></strong>
+          
+        </div>
+        <div>
+          <small>D2 TANK 2</small>
+          <strong class="green-text">12 Times <span>(28 Min)</span></strong>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-section alerts-kpi">
+      <div class="kpi-label">
+        <strong>Alerts</strong>
+        <small>All Level Summary</small>
+      </div>
+
+      <div class="alert-badges">
+        <span class="alert-badge critical">5 Critical</span>
+        <span class="alert-badge warning">12 Warn</span>
+        <span class="alert-badge info">3 Info</span>
+      </div>
+
+      <div></div>
+    </div>
+  </section>
+
+  <!-- CHART GRID -->
+  <div class="chart-grid">
+    <!-- WATER TEMPERATURE -->
+    <section class="report-card water-chart-card">
+      <div class="card-header">
+        <h3>Water Temperature Trend</h3>
+
+        <select class="tank-select" [(ngModel)]="selectedTank">
+          @for (tank of tanks; track tank) {
+            <option [value]="tank">{{ tank }}</option>
+          }
+        </select>
+      </div>
+
+      @if (isBrowser) {
+        <div echarts [options]="waterChartOption" class="water-chart"></div>
+      } @else {
+        <div class="chart-placeholder">Loading chart...</div>
+      }
+    </section>
+
+    <!-- RIGHT CHARTS -->
+    <div class="right-chart-column">
+      <section class="report-card chicken-chart-card">
+        <div class="card-header">
+          <h3>Chicken Surface Temp</h3>
+        </div>
+
+        @if (isBrowser) {
+          <div echarts [options]="chickenChartOption" class="chicken-chart"></div>
+        } @else {
+          <div class="chart-placeholder">Loading chart...</div>
+        }
+      </section>
+
+      <section class="report-card ice-status-card">
+        <div class="card-header">
+          <h3>Ice Release Status</h3>
+        </div>
+
+        <div class="ice-status-item">
+          <div class="ice-status-header">
+            <strong>D1 (Tank 1)</strong>
+            <span>ON (42 mins total)</span>
+          </div>
+
+          <div class="ice-timeline">
+            <span class="green-segment"></span>
+            <span></span>
+            <span class="green-segment"></span>
+            <span></span>
+            <span class="green-segment"></span>
+          </div>
+
+          <div class="timeline-labels">
+            <span>00:00</span>
+            <span>08:00</span>
+            <span>16:00</span>
+            <span>24:00</span>
+          </div>
+        </div>
+
+        <div class="ice-status-item">
+          <div class="ice-status-header">
+            <strong>D2 (Tank 2)</strong>
+            <span class="blue-text">ON (28 mins total)</span>
+          </div>
+
+          <div class="ice-timeline">
+            <span></span>
+            <span class="blue-segment"></span>
+            <span></span>
+            <span class="blue-segment"></span>
+            <span></span>
+          </div>
+
+          <div class="timeline-labels">
+            <span>00:00</span>
+            <span>08:00</span>
+            <span>16:00</span>
+            <span>24:00</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom-grid">
+    <!-- WATER SUMMARY -->
+    <section class="report-card water-summary-card">
+      <div class="card-header">
+        <h3>
+          <mat-icon>water_drop</mat-icon>
+          Water Temperature Summary
+        </h3>
+
+        <button type="button" class="view-all-button" (click)="viewAllWater()">
+          View All &gt;
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Sensors</th>
+              <th>Min (°C)</th>
+              <th>Avg (°C)</th>
+              <th>Max (°C)</th>
+              <th>Baseline</th>
+              <th>Out-of-Range Time (min)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of waterRows; track row.sensor) {
+              @if (row.group) {
+                <tr class="group-row">
+                  <td colspan="6">{{ row.sensor }}</td>
+                </tr>
+              } @else {
+                <tr>
+                  <td>{{ row.sensor }}</td>
+                  <td>{{ row.min | number: '1.1-1' }}</td>
+                  <td>{{ row.avg | number: '1.1-1' }}</td>
+
+                  <td
+                    [class.danger-text]="
+                      row.max > 6 || (row.sensor.includes('Fill Water') && row.max > 4)
+                    "
+                  >
+                    {{ row.max | number: '1.1-1' }}
+                  </td>
+
+                  <td class="muted-text">{{ row.baseline }}</td>
+
+                  <td [class.danger-text]="row.outOfRange > 0">
+                    {{ row.outOfRange }}
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RIGHT SUMMARY -->
+    <div class="right-summary-column">
+      <!-- CHICKEN SUMMARY -->
+      <section class="report-card small-summary-card">
+        <div class="card-header">
+          <h3>Chicken Surface Summary</h3>
+        </div>
+
+        <table class="summary-table compact-table">
+          <thead>
+            <tr>
+              <th>List</th>
+              <th>Min</th>
+              <th>Avg</th>
+              <th>Max</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of chickenRows; track row.location) {
+              <tr>
+                <td>{{ row.location }}</td>
+                <td>{{ row.min }}°C</td>
+                <td>{{ row.avg }}°C</td>
+                <td>{{ row.max }}°C</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ICE SUMMARY -->
+      <section class="report-card small-summary-card">
+        <div class="card-header">
+          <h3>Ice Release Summary</h3>
+        </div>
+
+        <table class="summary-table compact-table">
+          <thead>
+            <tr>
+              <th>Tanks</th>
+              <th>Opens (Times)</th>
+              <th>Total Duration (min)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (row of iceRows; track row.tank) {
+              <tr>
+                <td>{{ row.tank }}</td>
+                <td>{{ row.opens }}</td>
+                <td>{{ row.duration }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="report-card notifications-card">
+        <div class="card-header">
+          <h3>Notifications</h3>
+        </div>
+
+        <div class="notification-list">
+          @for (notification of notifications; track notification.level) {
+            <div
+              class="notification-item"
+              [class.critical]="notification.level === 'Critical'"
+              [class.warning]="notification.level === 'Warning'"
+              [class.info]="notification.level === 'Info'"
+            >
+              <span class="notification-level">
+                {{ notification.level }}
+              </span>
+
+              <strong>{{ notification.count }}</strong>
+
+              <span class="notification-message">
+                {{ notification.message }}
+              </span>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

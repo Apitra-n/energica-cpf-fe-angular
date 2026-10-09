@@ -1,0 +1,320 @@
+<div class="ai-control-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div class="page-heading">
+      <div class="page-icon">
+        <mat-icon>psychology</mat-icon>
+      </div>
+
+      <div>
+        <h1>Ai Control</h1>
+        <p>How AI works and makes decisions</p>
+      </div>
+    </div>
+
+    <div class="operation-panel">
+
+      <div class="operation-item">
+        <span class="operation-label">AI OPERATION STATUS</span>
+
+        <strong class="running-status">
+          <span class="status-dot"></span>
+          {{ aiStatus }}
+        </strong>
+
+        <small>Last Processed: {{ lastProcessed }}</small>
+      </div>
+
+      <div class="operation-item">
+        <span class="operation-label">CONTROL MODE</span>
+
+        <strong class="control-mode">
+          {{ controlMode }}
+        </strong>
+
+        <small>Auto/Manual can only be configured on-site.</small>
+      </div>
+
+      <div class="operation-item">
+        <span class="operation-label">MODEL VERSION</span>
+
+        <strong>{{ modelVersion }}</strong>
+
+        <small>Last Updated: {{ lastUpdated }}</small>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TANK SUMMARY -->
+  <div class="tank-grid">
+
+    @for (tank of tanks; track tank.id) {
+
+      <section class="card tank-card">
+
+        <div class="tank-header">
+
+          <div class="tank-title">
+            <mat-icon>database</mat-icon>
+
+            <strong>
+              {{ tank.name }} ({{ tank.dispenser }})
+            </strong>
+          </div>
+
+          <div class="ice-drop">
+            <span>Ice Drop :</span>
+
+            <span
+              class="ice-badge"
+              [class.open]="tank.iceDrop === 'OPEN'"
+              [class.closed]="tank.iceDrop === 'CLOSED'"
+            >
+              {{ tank.iceDrop }}
+            </span>
+          </div>
+
+        </div>
+
+        <div class="tank-metrics">
+
+          <div class="metric">
+            <span class="metric-label">Target Temperature</span>
+            <strong>{{ formatTemp(tank.targetTemp) }}</strong>
+            <small>(Refer: Tank Average)</small>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Current Temperature</span>
+            <strong>{{ formatTemp(tank.currentTemp) }}</strong>
+            <small>(Tank Average)</small>
+          </div>
+
+          <div class="metric decision-metric">
+            <span class="metric-label">AI Decision (Latest)</span>
+
+            <strong>{{ tank.decision }}</strong>
+
+            <span class="duration-badge">
+              {{ tank.duration !== null ? tank.duration + ' Sec' : '-' }}
+            </span>
+
+            <small>{{ tank.updatedAt }}</small>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Predicted Temperature</span>
+
+            <strong>{{ formatTemp(tank.predictedTemp) }}</strong>
+
+            <small>({{ tank.description }})</small>
+          </div>
+
+        </div>
+      </section>
+
+    }
+
+  </div>
+
+  <!-- CHARTS -->
+  <div class="chart-grid">
+
+    <section class="card chart-card">
+
+      <div class="chart-title">
+        Tank 1 – Prediction vs Actual
+      </div>
+
+      <div #tank1Chart class="chart-container"></div>
+
+    </section>
+
+    <section class="card chart-card">
+
+      <div class="chart-title">
+        Tank 2 – Prediction vs Actual
+      </div>
+
+      <div #tank2Chart class="chart-container"></div>
+
+    </section>
+
+  </div>
+
+  <!-- AI DECISION HISTORY -->
+  <section class="card history-card">
+
+    <div class="history-header">
+
+      <div class="history-title">
+        <mat-icon>description</mat-icon>
+        <strong>AI Decision History</strong>
+      </div>
+
+      <div class="history-actions">
+
+        <mat-form-field
+            appearance="outline"
+            class="date-range-field"
+            subscriptSizing="dynamic"
+            >
+            <mat-icon matPrefix class="date-icon">
+                calendar_today
+            </mat-icon>
+
+            <mat-date-range-input [rangePicker]="picker">
+                <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="startDate"
+                />
+
+                <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="endDate"
+                />
+            </mat-date-range-input>
+
+            <mat-datepicker-toggle
+                matIconSuffix
+                [for]="picker"
+            >
+                <mat-icon matDatepickerToggleIcon>
+                keyboard_arrow_down
+                </mat-icon>
+            </mat-datepicker-toggle>
+
+            <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+
+        <button
+          type="button"
+          class="export-button"
+          (click)="exportCSV()"
+        >
+          <mat-icon>download</mat-icon>
+          Export
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table class="history-table">
+
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Tank</th>
+            <th>Current Temp (°C)</th>
+            <th>Target Temp (°C)</th>
+            <th>AI Decision</th>
+            <th>Duration (s)</th>
+            <th>Predicted Temp (°C)</th>
+            <th>Actual Temp After (°C)</th>
+            <th>Difference (°C)</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (item of filteredHistories; track item.id) {
+
+            <tr>
+              <td>{{ formatTimestamp(item.timestamp) }}</td>
+
+              <td class="tank-cell">{{ item.tank }}</td>
+
+              <td class="current-temp">
+                {{ formatTemp(item.currentTemp) }}
+              </td>
+
+              <td>{{ formatTemp(item.targetTemp) }}</td>
+
+              <td>
+                <span
+                  class="decision-badge"
+                  [class.released]="item.decision === 'Released Ice'"
+                  [class.not-released]="item.decision === 'Ice Not Released'"
+                >
+                  {{ item.decision }}
+                </span>
+              </td>
+
+              <td>{{ item.duration ?? '-' }}</td>
+
+              <td class="predicted-temp">
+                {{ formatTemp(item.predictedTemp) }}
+              </td>
+
+              <td>
+                {{
+                  item.actualTemp !== null
+                    ? item.actualTemp.toFixed(1)
+                    : '-'
+                }}
+              </td>
+
+              <td>
+                <span
+                  [class.negative-difference]="
+                    item.difference !== null && item.difference < 0
+                  "
+                  [class.positive-difference]="
+                    item.difference !== null && item.difference > 0
+                  "
+                >
+                  {{ formatDifference(item.difference) }}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="history-status"
+                  [class.completed]="item.status === 'Completed'"
+                  [class.waiting]="item.status === 'Waiting Result'"
+                >
+                  {{ item.status }}
+                </span>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="action-button"
+                  [attr.aria-label]="'View details for ' + item.tank"
+                  [title]="'Decision #' + item.id"
+                  disabled
+                >
+                  <mat-icon>description</mat-icon>
+                </button>
+              </td>
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="11" class="empty-state">
+                No decision history found
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

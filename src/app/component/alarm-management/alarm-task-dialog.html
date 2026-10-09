@@ -1,0 +1,330 @@
+<div class="alarm-dialog">
+
+  <!-- HEADER -->
+  <div class="dialog-header">
+    <div>
+      <h2>
+        {{ isEdit ? 'Edit Alarm Task' : 'Create Alarm Task' }}
+      </h2>
+
+      <p>Define an alarm condition and notification behavior</p>
+    </div>
+
+    <button
+      type="button"
+      class="close-button"
+      aria-label="Close dialog"
+      (click)="cancel()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <mat-dialog-content class="dialog-body">
+
+      <!-- BASIC INFORMATION -->
+      <section class="form-section">
+
+        <h3 class="section-title">
+          1. Basic Information
+        </h3>
+
+        <div class="form-grid two-columns">
+
+          <div class="form-group">
+            <label for="alarmName">
+              Alarm Name <span class="required">*</span>
+            </label>
+
+            <input
+              id="alarmName"
+              class="text-input"
+              type="text"
+              placeholder="Alarm Name"
+              formControlName="alarmName"
+            />
+
+            @if (
+              form.controls.alarmName.touched &&
+              form.controls.alarmName.invalid
+            ) {
+              <span class="error-text">
+                Please enter an alarm name
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label>
+              Alarm Status <span class="required">*</span>
+            </label>
+
+            <div class="radio-group">
+
+              <label class="choice-label">
+                <input
+                  type="radio"
+                  formControlName="taskStatus"
+                  value="Active"
+                />
+                Active
+              </label>
+
+              <label class="choice-label">
+                <input
+                  type="radio"
+                  formControlName="taskStatus"
+                  value="Inactive"
+                />
+                Inactive
+              </label>
+
+            </div>
+
+            <label class="notification-label">
+              Notification Channels
+            </label>
+
+            <div class="checkbox-group">
+
+              <label class="choice-label">
+                <input
+                  type="checkbox"
+                  formControlName="notifyLine"
+                />
+                LINE
+              </label>
+
+              <label class="choice-label">
+                <input
+                  type="checkbox"
+                  formControlName="notifyEmail"
+                />
+                Email
+              </label>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DEVICE -->
+      <section class="form-section">
+
+        <h3 class="section-title">
+          2. Device
+        </h3>
+
+        <div class="form-grid two-columns">
+
+          <div class="form-group">
+            <label>
+              Module <span class="required">*</span>
+            </label>
+
+            <mat-form-field
+              appearance="outline"
+              class="dialog-select"
+              subscriptSizing="dynamic"
+            >
+              <mat-select
+                formControlName="module"
+                placeholder="Module"
+                (selectionChange)="onModuleChange()"
+              >
+                @for (module of modules; track module) {
+                  <mat-option [value]="module">
+                    {{ module }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>
+              Item / Device <span class="required">*</span>
+            </label>
+
+            <mat-form-field
+              appearance="outline"
+              class="dialog-select"
+              subscriptSizing="dynamic"
+            >
+              <mat-select
+                formControlName="device"
+                placeholder="Item / Device"
+                [disabled]="!form.controls.module.value"
+              >
+                @for (device of availableDevices; track device) {
+                  <mat-option [value]="device">
+                    {{ device }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SET POINT -->
+      <section class="form-section">
+
+        <h3 class="section-title">
+          3. Set Point
+        </h3>
+
+        <div class="form-group level-group">
+          <label>
+            Level <span class="required">*</span>
+          </label>
+
+          <div class="radio-group">
+
+            <label class="choice-label">
+              <input
+                type="radio"
+                formControlName="level"
+                value="Information"
+              />
+              Information
+            </label>
+
+            <label class="choice-label">
+              <input
+                type="radio"
+                formControlName="level"
+                value="Warning"
+              />
+              Warning
+            </label>
+
+            <label class="choice-label">
+              <input
+                type="radio"
+                formControlName="level"
+                value="Critical"
+              />
+              Critical
+            </label>
+
+          </div>
+        </div>
+
+        <div class="form-grid four-columns">
+
+          <div class="form-group">
+            <label>
+              Parameter <span class="required">*</span>
+            </label>
+
+            <mat-form-field
+              appearance="outline"
+              class="dialog-select"
+              subscriptSizing="dynamic"
+            >
+              <mat-select
+                formControlName="parameter"
+                placeholder="Select Parameter"
+                (selectionChange)="onParameterChange()"
+              >
+                @for (parameter of parameters; track parameter.value) {
+                  <mat-option [value]="parameter.value">
+                    {{ parameter.value }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>
+              Operator <span class="required">*</span>
+            </label>
+
+            <mat-form-field
+              appearance="outline"
+              class="dialog-select"
+              subscriptSizing="dynamic"
+            >
+              <mat-select
+                formControlName="operator"
+                placeholder="Select Operator"
+              >
+                @for (operator of operators; track operator.value) {
+                  <mat-option [value]="operator.value">
+                    {{ operator.label }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label for="threshold">
+              Threshold <span class="required">*</span>
+            </label>
+
+            <input
+              id="threshold"
+              class="text-input"
+              type="number"
+              step="any"
+              placeholder="Threshold"
+              formControlName="threshold"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="unit">Unit</label>
+
+            <input
+              id="unit"
+              class="text-input readonly-input"
+              type="text"
+              formControlName="unit"
+              readonly
+            />
+          </div>
+
+        </div>
+
+      </section>
+
+    </mat-dialog-content>
+
+    <!-- FOOTER -->
+    <mat-dialog-actions class="dialog-footer">
+
+      <span class="required-note">
+        Required fields are marked with *
+      </span>
+
+      <div class="footer-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="form.invalid"
+        >
+          {{ isEdit ? 'Save Changes' : 'Create Alarm Task' }}
+        </button>
+
+      </div>
+
+    </mat-dialog-actions>
+
+  </form>
+</div>

@@ -1,0 +1,669 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.ai-control-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  color: #102d59;
+  font-family: 'Inter', sans-serif;
+  padding: 8px;
+}
+
+.card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dfe5ec;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+// HEADER
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #0D254D;
+  }
+
+  p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #64748B;
+  }
+}
+
+.page-icon {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 5px;
+
+  background: #102d59;
+  color: #ffffff;
+}
+
+.page-icon mat-icon {
+  font-size: 24px;
+}
+
+
+.operation-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(50%, 780px);
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid #dfe5ec;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.operation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 10px;
+
+  &:not(:last-child) {
+    border-right: 1px solid #e7edf4;
+  }
+
+  strong {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  small {
+    color: #94a3b8;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+}
+
+.operation-label {
+  color: #64748B;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.running-status,
+.control-mode {
+  color: #10b981;
+}
+
+.running-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border-radius: 50%;
+}
+
+// TANK CARDS
+
+.tank-grid,
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tank-card {
+  padding: 12px 10px 10px;
+}
+
+.tank-header,
+.tank-title,
+.ice-drop {
+  display: flex;
+  align-items: center;
+}
+
+.tank-header {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tank-title {
+  gap: 6px;
+
+  mat-icon {
+    color: #3b82f6;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  strong {
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.ice-drop {
+  gap: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ice-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+
+  &.open {
+    background: #d1fae5;
+    color: #10b981;
+  }
+
+  &.closed {
+    background: #e9edf2;
+    color: #64748b;
+  }
+}
+
+.tank-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.25fr 1.15fr;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 0 10px;
+
+  &:not(:last-child) {
+    border-right: 1px solid #e5ebf3;
+  }
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  strong {
+    font-size: 26px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: 11px;
+    color: #8090a8;
+    line-height: 1.4;
+  }
+}
+
+.metric-label {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.decision-metric {
+  strong {
+    font-size: 15px;
+  }
+}
+
+.duration-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 11px;
+}
+
+// CHARTS
+
+.chart-card {
+  padding: 10px 10px 5px;
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart-container {
+  width: 100%;
+  height: 165px;
+  min-width: 0;
+}
+
+// HISTORY
+
+.history-card {
+  padding: 12px;
+}
+
+.history-header,
+.history-title,
+.history-actions {
+  display: flex;
+  align-items: center;
+}
+
+.history-header {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.history-title {
+  gap: 6px;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  strong {
+    font-size: 14px;
+  }
+}
+
+.history-actions {
+  gap: 8px;
+}
+
+.date-range-field {
+  width: 270px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+
+  // กรอบ Input
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 32px;
+    background: #ffffff;
+    border-radius: 5px;
+    padding: 0 8px;
+  }
+
+  // จัดให้อยู่กึ่งกลางแนวตั้ง
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: 32px;
+    align-items: center;
+  }
+
+  // ปรับความสูงของ Input
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 32px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    width: auto;
+  }
+
+  // สีกรอบ
+  ::ng-deep .mdc-notched-outline__leading,
+  ::ng-deep .mdc-notched-outline__notch,
+  ::ng-deep .mdc-notched-outline__trailing {
+    border-color: #dfe5ec !important;
+  }
+
+  // ตัวอักษรวันที่
+  ::ng-deep input {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #102d59;
+  }
+
+  // ตัวคั่นระหว่างวันที่
+  ::ng-deep .mat-date-range-input-separator {
+    color: #64748b;
+    margin: 0 4px;
+  }
+
+  // ซ่อนพื้นที่ Hint / Error
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  // ปุ่มเปิดปฏิทิน
+  ::ng-deep .mat-mdc-icon-button {
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  ::ng-deep .mat-datepicker-toggle {
+    color: #102d59;
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    padding: 0;
+  }
+}
+
+.date-icon {
+  color: #102d59;
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+  margin-right: 7px;
+}
+
+.date-separator {
+  color: #94a3b8;
+}
+
+.export-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #102d59;
+  border-radius: 5px;
+  background: #fff;
+  color: #102d59;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  mat-icon {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background: #f1f5f9;
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+
+  th {
+    background: #e7f0f4;
+    color: #102d59;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 10px;
+  }
+
+  td {
+    padding: 11px 10px;
+    color: #243b5a;
+    font-size: 12px;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f7f9fc;
+  }
+}
+
+.tank-cell {
+  font-weight: 600;
+}
+
+.history-table td.current-temp {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.history-table td.predicted-temp {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.decision-badge,
+.history-status {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.decision-badge {
+  &.released {
+    background: #e5f7ec;
+    color: #10b981;
+  }
+
+  &.not-released {
+    background: #e9edf3;
+    color: #334155;
+  }
+}
+
+.history-status {
+  &.completed {
+    background: #e5f7ec;
+    color: #10b981;
+  }
+
+  &.waiting {
+    background: #e7f2f8;
+    color: #25638a;
+  }
+}
+
+.negative-difference {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.positive-difference {
+  color: #102d59;
+  font-weight: 600;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #102d59;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16x;
+    height: 16px;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+}
+
+.empty-state {
+  padding: 25px !important;
+  text-align: center;
+  color: #94a3b8 !important;
+}
+
+// RESPONSIVE
+
+@media (max-width: 1100px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .operation-panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  .tank-grid,
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tank-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .metric:nth-child(2) {
+    border-right: 0;
+  }
+
+  .metric:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .history-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .operation-panel {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .operation-item {
+    padding: 0;
+
+    &:not(:last-child) {
+      border-right: 0;
+      border-bottom: 1px solid #e7edf4;
+      padding-bottom: 10px;
+    }
+  }
+}
+
+.date-range-field {
+  width: 320px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 34px;
+    padding: 0 8px;
+    background: #ffffff;
+    border-radius: 5px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: 34px;
+    align-items: center;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 34px;
+    width: 0;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  // พื้นที่สำหรับวันที่ทั้งสองช่อง
+  ::ng-deep .mat-date-range-input-container {
+    width: 80%;
+    display: flex;
+    align-items: center;
+  }
+
+  // ให้แต่ละวันที่มีพื้นที่เพียงพอ
+  ::ng-deep .mat-date-range-input-start-wrapper,
+  ::ng-deep .mat-date-range-input-end-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  ::ng-deep .mat-date-range-input-inner {
+    width: 100%;
+    min-width: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #102d59;
+  }
+
+  ::ng-deep .mat-date-range-input-separator {
+    flex-shrink: 0;
+    margin: 0 5px;
+    color: #64748b;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .mat-mdc-icon-button {
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    padding: 0;
+  }
+}
+
+.date-range-field {
+  width: 260px;
+
+  ::ng-deep .mat-date-range-input-inner {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,311 @@
+<div class="alarm-history-page">
+  <!-- Header -->
+
+  <div class="page-header">
+    <div class="page-header-icon">
+      <mat-icon>schedule</mat-icon>
+    </div>
+
+    <div>
+      <h1>Alarm History</h1>
+      <p>Review historical alarms, events, and acknowledgment records</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <section class="filter-card">
+    <div class="filter-grid">
+      <!-- Date Range -->
+      <div class="filter-group">
+        <label>DATE RANGE</label>
+          <mat-form-field
+            appearance="outline"
+            class="date-range-field"
+            subscriptSizing="dynamic"
+            >
+            <mat-icon matPrefix class="date-icon">
+                calendar_today
+            </mat-icon>
+
+            <mat-date-range-input [rangePicker]="picker">
+                <input
+                matStartDate
+                placeholder="Start date"
+                [(ngModel)]="filters.startDate"
+                />
+
+                <input
+                matEndDate
+                placeholder="End date"
+                [(ngModel)]="filters.endDate"
+                />
+            </mat-date-range-input>
+
+            <mat-datepicker-toggle
+                matIconSuffix
+                [for]="picker"
+            >
+                <mat-icon matDatepickerToggleIcon>
+                keyboard_arrow_down
+                </mat-icon>
+            </mat-datepicker-toggle>
+
+            <mat-date-range-picker #picker></mat-date-range-picker>
+            </mat-form-field>
+      </div>
+
+      <!-- Level -->
+      <div class="filter-group">
+        <label>LEVEL</label>
+
+        <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+          <mat-select [(ngModel)]="filters.level">
+            @for (level of levels; track level) {
+              <mat-option [value]="level">
+                {{ level }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Module -->
+      <div class="filter-group">
+        <label>MODULE</label>
+
+        <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+          <mat-select [(ngModel)]="filters.module">
+            @for (module of modules; track module) {
+              <mat-option [value]="module">
+                {{ module }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Status -->
+      <div class="filter-group">
+        <label>STATUS</label>
+
+        <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+          <mat-select [(ngModel)]="filters.status">
+            @for (status of statuses; track status) {
+              <mat-option [value]="status">
+                {{ status }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Type -->
+      <div class="filter-group">
+        <label>TYPE</label>
+
+        <mat-form-field appearance="outline" class="filter-field" subscriptSizing="dynamic">
+          <mat-select [(ngModel)]="filters.type">
+            @for (type of types; track type) {
+              <mat-option [value]="type">
+                {{ type }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Buttons -->
+      <div class="filter-actions">
+        <button type="button" class="reset-button" (click)="resetFilters()">Reset</button>
+
+        <button type="button" class="apply-button" style="width: 120px;" (click)="applyFilters()">Apply Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="table-card">
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="dataSource" class="alarm-table">
+        <!-- No -->
+        <ng-container matColumnDef="no">
+          <th mat-header-cell *matHeaderCellDef>NO.</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.id }}
+          </td>
+        </ng-container>
+
+        <!-- Level -->
+        <ng-container matColumnDef="level">
+          <th mat-header-cell *matHeaderCellDef>LEVEL</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="level-badge"
+              [class.critical]="item.level === 'Critical'"
+              [class.warning]="item.level === 'Warning'"
+              [class.info]="item.level === 'Info'"
+            >
+              <span class="badge-dot"></span>
+              {{ item.level | uppercase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Alarm Name -->
+        <ng-container matColumnDef="alarmName">
+          <th mat-header-cell *matHeaderCellDef>ALARM NAME</th>
+
+          <td mat-cell *matCellDef="let item" class="alarm-name">
+            {{ item.alarmName }}
+          </td>
+        </ng-container>
+
+        <!-- Module -->
+        <ng-container matColumnDef="module">
+          <th mat-header-cell *matHeaderCellDef>MODULE</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.module }}
+          </td>
+        </ng-container>
+
+        <!-- Device -->
+        <ng-container matColumnDef="device">
+          <th mat-header-cell *matHeaderCellDef>DEVICE</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.device }}
+          </td>
+        </ng-container>
+
+        <!-- Parameter -->
+        <ng-container matColumnDef="parameter">
+          <th mat-header-cell *matHeaderCellDef>PARAMETER</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.parameter }}
+          </td>
+        </ng-container>
+
+        <!-- Condition -->
+        <ng-container matColumnDef="condition">
+          <th mat-header-cell *matHeaderCellDef>CONDITION</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.condition }}
+          </td>
+        </ng-container>
+
+        <!-- Alarm Value -->
+        <ng-container matColumnDef="alarmValue">
+          <th mat-header-cell *matHeaderCellDef>ALARM VALUE</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="alarm-value"
+              [class.critical-value]="item.level === 'Critical'"
+              [class.warning-value]="item.level === 'Warning'"
+            >
+              {{ item.alarmValue }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Message -->
+        <ng-container matColumnDef="message">
+          <th mat-header-cell *matHeaderCellDef>MESSAGE</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span class="message-text" [matTooltip]="item.message">
+              {{ item.message }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Timestamp -->
+        <ng-container matColumnDef="timestamp">
+          <th mat-header-cell *matHeaderCellDef>TIMESTAMP</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.timestamp | date: 'MMM d, y, h:mm:ss a' : '' : 'en-US' }}
+          </td>
+        </ng-container>
+
+        <!-- Ack By -->
+        <ng-container matColumnDef="ackBy">
+          <th mat-header-cell *matHeaderCellDef>ACK. BY</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.ackBy }}
+          </td>
+        </ng-container>
+
+        <!-- Type -->
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>TYPE</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.type }}
+          </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>STATUS</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="device-status"
+              [class.on]="item.status === 'On'"
+              [class.off]="item.status === 'Off'"
+            >
+              <span class="status-dot"></span>
+              {{ item.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Acknowledgement -->
+        <ng-container matColumnDef="acknowledgement">
+          <th mat-header-cell *matHeaderCellDef>ACKNOWLEDGMENT</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="ack-badge"
+              [class.acknowledged]="item.acknowledgement === 'Acknowledged'"
+              [class.unacknowledged]="item.acknowledgement === 'Unacknowledged'"
+            >
+              <span class="badge-dot"></span>
+              {{ item.acknowledgement | uppercase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      @if (dataSource.filteredData.length === 0) {
+        <div class="empty-table">
+          <mat-icon>search_off</mat-icon>
+          <span>No alarm history found</span>
+        </div>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <div class="table-footer">
+      <span class="items-per-page-label"> Items per page: {{ paginator?.pageSize || 10 }} </span>
+
+      <mat-paginator
+        [pageSize]="10"
+        [pageSizeOptions]="[10, 20, 50]"
+        [showFirstLastButtons]="false"
+        aria-label="Select alarm history page"
+      ></mat-paginator>
+    </div>
+  </section>
+</div>

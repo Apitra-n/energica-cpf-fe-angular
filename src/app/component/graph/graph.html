@@ -1,0 +1,219 @@
+<div class="graph-page">
+
+  <!-- Header -->
+  <div class="graph-page-header">
+    <div class="page-icon">
+      <mat-icon>show_chart</mat-icon>
+    </div>
+
+    <div>
+      <h1>Graph</h1>
+      <p>Show data in the form of a graph</p>
+    </div>
+  </div>
+
+  <div class="graph-layout">
+
+    <!-- Left: Graph Display -->
+    <section class="graph-card">
+
+      @if (!applied) {
+
+        <div class="empty-state">
+          <mat-icon>search</mat-icon>
+
+          <strong>No Data Selected</strong>
+
+          <p>
+            Select a module, item, parameter, and date range to
+            display historical data.
+          </p>
+        </div>
+
+      } @else {
+
+        <div class="chart-header">
+          <div>
+            <h2>{{ chartTitle }}</h2>
+            <p>{{ chartSubtitle }}</p>
+          </div>
+
+          <button
+            mat-icon-button
+            type="button"
+            title="Fullscreen"
+            (click)="openFullscreen()"
+          >
+            <mat-icon>fullscreen</mat-icon>
+          </button>
+        </div>
+
+        <div class="statistics">
+
+          <div class="stat-item">
+            <span>Current</span>
+            <strong>{{ current | number:'1.1-1' }} ({{ unit }})</strong>
+          </div>
+
+          <div class="stat-item">
+            <span>Average</span>
+            <strong>{{ average | number:'1.1-1' }} ({{ unit }})</strong>
+          </div>
+
+          <div class="stat-item">
+            <span>Peak</span>
+            <strong>{{ peak | number:'1.1-1' }} ({{ unit }})</strong>
+          </div>
+
+          <div class="stat-item">
+            <span>Minimum</span>
+            <strong>{{ minimum | number:'1.1-1' }} ({{ unit }})</strong>
+          </div>
+
+        </div>
+
+        <div class="chart-wrapper">
+          <div #chartContainer class="echart"></div>
+        </div>
+
+      }
+
+    </section>
+
+    <!-- Right: Graph Settings -->
+   <aside class="settings-card">
+
+  <div class="settings-header">
+    <h2>Graph Settings</h2>
+    <p>Select data to visualize</p>
+  </div>
+
+  <div class="settings-form">
+
+    <!-- Module -->
+    <div class="form-group">
+      <label>Module</label>
+
+      <mat-form-field
+        appearance="outline"
+        class="graph-select"
+        subscriptSizing="dynamic"
+      >
+        <mat-select
+          placeholder="Select Module"
+          [(ngModel)]="selectedModule"
+          (selectionChange)="onModuleChange()"
+        >
+          @for (module of modules; track module.id) {
+            <mat-option [value]="module.id">
+              {{ module.name }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Item -->
+    <div class="form-group">
+      <label>Item</label>
+
+      <mat-form-field
+        appearance="outline"
+        class="graph-select"
+        subscriptSizing="dynamic"
+      >
+        <mat-select
+          placeholder="Select Item"
+          [(ngModel)]="selectedItem"
+          [disabled]="!selectedModule"
+        >
+          @for (item of availableItems; track item.id) {
+            <mat-option [value]="item.id">
+              {{ item.name }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Parameter -->
+    <div class="form-group">
+      <label>Parameter</label>
+
+      <mat-form-field
+        appearance="outline"
+        class="graph-select"
+        subscriptSizing="dynamic"
+      >
+        <mat-select
+          placeholder="Select Parameter"
+          [(ngModel)]="selectedParameter"
+          [disabled]="!selectedModule"
+        >
+          @for (parameter of availableParameters; track parameter.id) {
+            <mat-option [value]="parameter.id">
+              {{ parameter.name }} ({{ parameter.unit }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Date Range -->
+    <div class="form-group">
+      <label>Date Range</label>
+
+      <mat-form-field
+        appearance="outline"
+        class="graph-date-range"
+        subscriptSizing="dynamic"
+      >
+        <mat-date-range-input [rangePicker]="picker">
+          <input
+            matStartDate
+            placeholder="Start date"
+            [(ngModel)]="startDate"
+          />
+
+          <input
+            matEndDate
+            placeholder="End date"
+            [(ngModel)]="endDate"
+          />
+        </mat-date-range-input>
+
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker"
+        ></mat-datepicker-toggle>
+
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn-download"
+        [disabled]="!applied"
+        (click)="downloadCSV()"
+      >
+        Download CSV
+      </button>
+
+      <button
+        type="button"
+        class="btn-apply"
+        [disabled]="!canApply"
+        (click)="apply()"
+      >
+        Apply
+      </button>
+    </div>
+
+  </div>
+</aside>
+
+  </div>
+</div>

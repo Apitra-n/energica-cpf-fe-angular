@@ -1,0 +1,278 @@
+<div class="alarm-management-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+
+    <div class="header-left">
+      <div class="page-header-icon">
+        <mat-icon>notifications_none</mat-icon>
+      </div>
+
+      <div>
+        <h1>Alarm Management</h1>
+        <p>Configure alarm rules, thresholds, severity, and notification settings</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="new-alarm-button"
+      (click)="openCreateDialog()"
+    >
+      <mat-icon>add</mat-icon>
+      New Alarm Task
+    </button>
+
+  </div>
+
+  <!-- FILTER -->
+  <section class="filter-card">
+
+    <div class="filter-grid">
+
+      <div class="filter-group">
+        <label>SEARCH</label>
+
+        <div class="search-field">
+          <mat-icon>search</mat-icon>
+
+          <input
+            type="text"
+            placeholder="Search alarms..."
+            [(ngModel)]="search"
+            (keyup.enter)="applyFilters()"
+          />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>LEVEL</label>
+
+        <mat-form-field
+          appearance="outline"
+          class="filter-field"
+          subscriptSizing="dynamic"
+        >
+          <mat-select [(ngModel)]="selectedLevel">
+            @for (level of levels; track level) {
+              <mat-option [value]="level">
+                {{ level }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="filter-group">
+        <label>MODULE</label>
+
+        <mat-form-field
+          appearance="outline"
+          class="filter-field"
+          subscriptSizing="dynamic"
+        >
+          <mat-select [(ngModel)]="selectedModule">
+            @for (module of modules; track module) {
+              <mat-option [value]="module">
+                {{ module }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="filter-actions">
+        <button type="button" class="reset-button" (click)="resetFilters()">Reset</button>
+
+        <button type="button" class="apply-button" style="width: 120px;" (click)="applyFilters()">Apply Filters</button>
+      </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="table-card">
+
+    <div class="table-wrapper">
+
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        class="alarm-table"
+      >
+
+        <!-- NO -->
+        <ng-container matColumnDef="no">
+          <th mat-header-cell *matHeaderCellDef>NO.</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.id }}
+          </td>
+        </ng-container>
+
+        <!-- LEVEL -->
+        <ng-container matColumnDef="level">
+          <th mat-header-cell *matHeaderCellDef>LEVEL</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="level-badge"
+              [class.critical]="item.level === 'Critical'"
+              [class.warning]="item.level === 'Warning'"
+              [class.information]="item.level === 'Information'"
+            >
+              <span class="badge-dot"></span>
+              {{ item.level | uppercase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- ALARM NAME -->
+        <ng-container matColumnDef="alarmName">
+          <th mat-header-cell *matHeaderCellDef>ALARM NAME</th>
+
+          <td mat-cell *matCellDef="let item" class="alarm-name">
+            {{ item.alarmName }}
+          </td>
+        </ng-container>
+
+        <!-- MODULE -->
+        <ng-container matColumnDef="module">
+          <th mat-header-cell *matHeaderCellDef>MODULE</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.module }}
+          </td>
+        </ng-container>
+
+        <!-- DEVICE -->
+        <ng-container matColumnDef="device">
+          <th mat-header-cell *matHeaderCellDef>DEVICE</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.device }}
+          </td>
+        </ng-container>
+
+        <!-- PARAMETER -->
+        <ng-container matColumnDef="parameter">
+          <th mat-header-cell *matHeaderCellDef>PARAMETER</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.parameter }}
+          </td>
+        </ng-container>
+
+        <!-- CONDITION -->
+        <ng-container matColumnDef="condition">
+          <th mat-header-cell *matHeaderCellDef>CONDITION</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.condition }}
+          </td>
+        </ng-container>
+
+        <!-- UPDATED -->
+        <ng-container matColumnDef="updated">
+          <th mat-header-cell *matHeaderCellDef>UPDATED</th>
+
+          <td mat-cell *matCellDef="let item">
+            {{ item.updated | date:'MMM d, y, hh:mm a':'':'en-US' }}
+          </td>
+        </ng-container>
+
+        <!-- CURRENT STATUS -->
+        <ng-container matColumnDef="currentStatus">
+          <th mat-header-cell *matHeaderCellDef>CURRENT STATUS</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="status-badge"
+              [class.normal]="item.currentStatus === 'Normal'"
+              [class.alarm]="item.currentStatus === 'Alarm'"
+            >
+              <span class="badge-dot"></span>
+              {{ item.currentStatus }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- TASK STATUS -->
+        <ng-container matColumnDef="taskStatus">
+          <th mat-header-cell *matHeaderCellDef>TASK STATUS</th>
+
+          <td mat-cell *matCellDef="let item">
+            <span
+              class="status-badge"
+              [class.active]="item.taskStatus === 'Active'"
+              [class.inactive]="item.taskStatus === 'Inactive'"
+            >
+              <span class="badge-dot"></span>
+              {{ item.taskStatus }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- ACTIONS -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>ACTIONS</th>
+
+          <td mat-cell *matCellDef="let item">
+            <div class="action-buttons">
+
+              <button
+                type="button"
+                class="icon-button edit-button"
+                matTooltip="Edit alarm"
+                (click)="openEditDialog(item)"
+              >
+                <mat-icon>settings</mat-icon>
+              </button>
+
+              <button
+                type="button"
+                class="icon-button delete-button"
+                matTooltip="Delete alarm"
+                (click)="deleteAlarm(item)"
+              >
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+
+            </div>
+          </td>
+        </ng-container>
+
+        <tr
+          mat-header-row
+          *matHeaderRowDef="displayedColumns"
+        ></tr>
+
+        <tr
+          mat-row
+          *matRowDef="let row; columns: displayedColumns"
+        ></tr>
+
+      </table>
+
+      @if (dataSource.data.length === 0) {
+        <div class="empty-state">
+          <mat-icon>search_off</mat-icon>
+          No alarm tasks found
+        </div>
+      }
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="table-footer">
+      <span class="items-per-page-label"> Items per page: {{ paginator?.pageSize || 10 }} </span>
+
+      <mat-paginator
+        [pageSize]="10"
+        [pageSizeOptions]="[10, 20, 50]"
+        [showFirstLastButtons]="false"
+        aria-label="Select alarm history page"
+      ></mat-paginator>
+    </div>
+
+  </section>
+
+</div>
