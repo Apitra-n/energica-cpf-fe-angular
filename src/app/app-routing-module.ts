@@ -13,6 +13,11 @@ import { UserPermission } from './component/user-permission/user-permission';
 
 const routes: Routes = [
   {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
+  {
     path: 'login',
     component: Login,
     title: 'Sign In',
@@ -21,11 +26,6 @@ const routes: Routes = [
     path: '',
     component: Sidebar,
     children: [
-      {
-        path: '',
-        redirectTo: 'overview',
-        pathMatch: 'full',
-      },
       {
         path: 'overview',
         component: Overview,
