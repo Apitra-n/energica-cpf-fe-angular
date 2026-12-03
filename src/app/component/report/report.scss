@@ -57,8 +57,10 @@
 
 .page-header p {
   margin: 2px 0 0;
-  font-size: 11px;
-  color: #64748b;
+
+  font-size: 12px;
+
+  color: #64748B;
 }
 
 .header-actions {
@@ -655,4 +657,35 @@
 
 .chicken-chart-card .chart-placeholder {
   height: 120px;
+}
+
+@media print {
+  .layout:has(app-report) {
+    display: block;
+
+    > .sidebar,
+    > .main > .navbar {
+      display: none;
+    }
+
+    &,
+    > .main,
+    .page-content {
+      height: auto;
+      overflow: visible;
+    }
+
+    > .main {
+      display: block;
+    }
+
+    .page-content {
+      padding: 0;
+      background: #fff;
+    }
+  }
+}
+
+.generate-button[hidden] {
+  display: none;
 }

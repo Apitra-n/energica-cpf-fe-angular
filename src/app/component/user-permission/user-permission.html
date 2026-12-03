@@ -1,0 +1,323 @@
+<section class="permission-page" aria-labelledby="permission-title">
+  <header class="page-header">
+    <div class="header-left">
+      <span class="page-icon">
+        <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+      </span>
+
+      <div>
+        <h1 id="permission-title">User Permission</h1>
+        <p>Manage user accounts and access status</p>
+      </div>
+    </div>
+
+    <button class="primary add-button" type="button" (click)="openEditor(editor)">
+      <mat-icon fontSet="material-symbols-outlined">add</mat-icon>
+      New User
+    </button>
+  </header>
+
+  <form class="card filter-card" (ngSubmit)="applyFilters()">
+    <div class="filter-group">
+      <label for="user-search" class="filter-label">Search</label>
+
+      <div class="search-field">
+        <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+        <input
+          id="user-search"
+          type="search"
+          name="search"
+          placeholder="Search users..."
+          [(ngModel)]="search"
+        >
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <span id="permission-status-label" class="filter-label">Status</span>
+
+      <mat-form-field class="filter-field" appearance="outline" subscriptSizing="dynamic">
+        <mat-select
+          name="statusFilter"
+          [(ngModel)]="selectedStatus"
+          aria-labelledby="permission-status-label"
+        >
+          <mat-option value="all">All Statuses</mat-option>
+          <mat-option value="active">Active</mat-option>
+          <mat-option value="inactive">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-actions">
+      <button class="reset-button" type="button" (click)="resetFilters()">Reset</button>
+      <button class="primary" type="submit">Apply Filters</button>
+    </div>
+  </form>
+
+  <div class="card">
+    <div class="table-wrapper">
+      <table
+        mat-table
+        class="permission-table"
+        [dataSource]="users"
+        aria-labelledby="permission-title"
+      >
+        @for (field of fields; track field.key) {
+          <ng-container [matColumnDef]="field.key">
+            <th mat-header-cell *matHeaderCellDef>{{ field.label }}</th>
+
+            <td mat-cell *matCellDef="let user">
+              @if (field.key === 'createdAt') {
+                {{ user.createdAt | date:'dd/MM/yyyy HH:mm:ss':'+0700' }}
+              } @else {
+                {{ user[field.key] || '–' }}
+              }
+            </td>
+          </ng-container>
+        }
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+
+          <td mat-cell *matCellDef="let user">
+            <span class="status" [class.active]="user.status === 'active'">
+              {{ user.status === 'active' ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+
+          <td mat-cell *matCellDef="let user">
+            <div class="row-actions">
+              <button
+                class="edit"
+                type="button"
+                (click)="openEditor(editor, user)"
+                [attr.aria-label]="'Edit ' + user.firstName"
+                matTooltip="Edit user"
+              >
+                <mat-icon fontSet="material-symbols-outlined">settings</mat-icon>
+              </button>
+
+              <button
+                class="delete"
+                type="button"
+                (click)="confirmDelete(deleteDialog, user)"
+                [attr.aria-label]="'Delete ' + user.firstName"
+                matTooltip="Delete user"
+              >
+                <mat-icon fontSet="material-symbols-outlined">delete_outline</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let user; columns: columns"></tr>
+
+        <tr *matNoDataRow>
+          <td class="empty" [attr.colspan]="columns.length">
+            No users match your filters.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-paginator
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 25]"
+      aria-label="User list pagination"
+    ></mat-paginator>
+  </div>
+</section>
+
+<ng-template #editor>
+  <div class="user-editor">
+    <div class="alarm-dialog">
+      <header class="dialog-header">
+        <div>
+          <h2 mat-dialog-title class="editor-title">
+            {{ editingId === null ? 'Create User' : 'Edit User' }}
+          </h2>
+          <p>Set the user's profile, access role, and account status</p>
+        </div>
+
+        <button class="close-button" type="button" mat-dialog-close aria-label="Close dialog">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <form #userForm="ngForm" (ngSubmit)="userForm.valid && save()">
+        <mat-dialog-content class="dialog-body">
+          <section class="form-section" aria-labelledby="user-basic-title">
+            <h3 class="section-title" id="user-basic-title">1. Basic Information</h3>
+
+            <div class="form-grid two-columns">
+              <div class="form-group">
+                <label for="editor-first-name">
+                  First Name <span class="required">*</span>
+                </label>
+                <input
+                  class="text-input"
+                  id="editor-first-name"
+                  name="firstName"
+                  placeholder="First Name"
+                  autocomplete="given-name"
+                  [(ngModel)]="draft.firstName"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="editor-last-name">
+                  Last Name <span class="required">*</span>
+                </label>
+                <input
+                  class="text-input"
+                  id="editor-last-name"
+                  name="lastName"
+                  placeholder="Last Name"
+                  autocomplete="family-name"
+                  [(ngModel)]="draft.lastName"
+                  required
+                >
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="user-access-title">
+            <h3 class="section-title" id="user-access-title">2. Access Settings</h3>
+
+            <div class="form-grid two-columns">
+              <div class="form-group">
+                <span id="editor-role-label">
+                  Access Role <span class="required">*</span>
+                </span>
+
+                <mat-form-field
+                  appearance="outline"
+                  class="dialog-select"
+                  subscriptSizing="dynamic"
+                >
+                  <mat-select
+                    name="accessRole"
+                    placeholder="Select Access Role"
+                    aria-labelledby="editor-role-label"
+                    [(ngModel)]="draft.accessRole"
+                    required
+                  >
+                    <mat-option value="administrator">Administrator</mat-option>
+                    <mat-option value="operator">Operator</mat-option>
+                    <mat-option value="viewer">Viewer</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-group">
+                <span id="editor-status-label">
+                  Account Status <span class="required">*</span>
+                </span>
+
+                <div class="radio-group" role="radiogroup" aria-labelledby="editor-status-label">
+                  <label class="choice-label">
+                    <input type="radio" name="status" value="active" [(ngModel)]="draft.status">
+                    Active
+                  </label>
+
+                  <label class="choice-label">
+                    <input type="radio" name="status" value="inactive" [(ngModel)]="draft.status">
+                    Inactive
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section" aria-labelledby="user-contact-title">
+            <h3 class="section-title" id="user-contact-title">3. Contact Details</h3>
+
+            <div class="form-grid two-columns">
+              <div class="form-group">
+                <label for="editor-email">
+                  Email <span class="required">*</span>
+                </label>
+                <input
+                  class="text-input"
+                  id="editor-email"
+                  type="email"
+                  name="email"
+                  placeholder="Email Address"
+                  autocomplete="email"
+                  [(ngModel)]="draft.email"
+                  #emailField="ngModel"
+                  required
+                  email
+                >
+                @if (emailField.touched && emailField.invalid) {
+                  <span class="error-text">Enter a valid email address.</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="editor-phone">Phone Number</label>
+                <input
+                  class="text-input"
+                  id="editor-phone"
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone Number"
+                  autocomplete="tel"
+                  [(ngModel)]="draft.phone"
+                >
+              </div>
+
+              <div class="form-group editor-notes">
+                <label for="editor-notes">Notes</label>
+                <textarea
+                  class="text-input"
+                  id="editor-notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Add a note"
+                  [(ngModel)]="draft.notes"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+        </mat-dialog-content>
+
+        <mat-dialog-actions class="dialog-footer">
+          <span class="required-note">Required fields are marked with *</span>
+
+          <div class="footer-actions">
+            <button class="cancel-button" type="button" mat-dialog-close>Cancel</button>
+
+            <button
+              class="save-button"
+              type="submit"
+              [disabled]="userForm.invalid || !draft.firstName.trim() || !draft.lastName.trim()"
+            >
+              {{ editingId === null ? 'Create User' : 'Save Changes' }}
+            </button>
+          </div>
+        </mat-dialog-actions>
+      </form>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #deleteDialog let-user>
+  <h2 mat-dialog-title>Delete User</h2>
+
+  <mat-dialog-content>
+    Are you sure you want to delete {{ user.firstName }} {{ user.lastName }}?
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="secondary" type="button" mat-dialog-close>Cancel</button>
+    <button class="danger" type="button" [mat-dialog-close]="true">Confirm Delete</button>
+  </mat-dialog-actions>
+</ng-template>

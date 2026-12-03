@@ -1,4 +1,4 @@
-<div class="report-page">
+<div class="report-page" #reportContent>
   <!-- HEADER -->
   <div class="page-header">
     <div class="header-left">
@@ -18,10 +18,20 @@
         <span>24 Sep 2026 00:00 – 24 Sep 2026 23:59</span>
       </div>
 
-      <button type="button" class="generate-button" (click)="generateReport()">
+      <button
+        type="button"
+        class="generate-button"
+        data-html2canvas-ignore
+        [hidden]="isExporting()"
+        (click)="generateReport(reportContent)"
+      >
         <mat-icon>download</mat-icon>
         Generate Report
       </button>
+
+      @if (exportError()) {
+        <span role="alert" data-html2canvas-ignore>{{ exportError() }}</span>
+      }
     </div>
   </div>
 

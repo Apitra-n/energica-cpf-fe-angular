@@ -38,7 +38,7 @@
   <div class="main">
     <!-- NAVBAR -->
     <header class="navbar">
-     <span class="page-title">
+      <span class="page-title">
         {{ pageTitle }}
       </span>
 
@@ -46,15 +46,28 @@
         <div class="system-status">System Running</div>
 
         <span class="date-time">
-        {{ currentDateTime() }}
+          {{ currentDateTime() }}
         </span>
 
         <mat-divider vertical class="navbar-divider"></mat-divider>
         <div class="avatar-box">
-           <div class="avatar">A</div>
-           <button mat-icon-button type="button" class="button-more">
-          <mat-icon>more_vert</mat-icon>
-        </button>
+          <div class="avatar">A</div>
+          <button
+            mat-icon-button
+            type="button"
+            class="button-more"
+            [matMenuTriggerFor]="accountMenu"
+            aria-label="Account menu"
+          >
+            <mat-icon fontSet="material-symbols-outlined">more_vert</mat-icon>
+          </button>
+
+          <mat-menu #accountMenu="matMenu" xPosition="before">
+            <button mat-menu-item type="button" routerLink="/login" [replaceUrl]="true">
+              <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+              <span>Log Out</span>
+            </button>
+          </mat-menu>
         </div>
       </div>
     </header>

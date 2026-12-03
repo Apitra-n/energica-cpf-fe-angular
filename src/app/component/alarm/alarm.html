@@ -277,8 +277,7 @@
               [class.acknowledged]="item.acknowledgement === 'Acknowledged'"
               [class.unacknowledged]="item.acknowledgement === 'Unacknowledged'"
             >
-              <span class="badge-dot"></span>
-              {{ item.acknowledgement | uppercase }}
+              {{ item.acknowledgement }}
             </span>
           </td>
         </ng-container>

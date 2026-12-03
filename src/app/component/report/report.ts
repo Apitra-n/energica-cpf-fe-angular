@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, signal } from '@angular/core';
 import type { EChartsOption } from 'echarts';
 
 type ReportTab =
@@ -29,6 +29,8 @@ interface WaterSummaryRow {
 export class Report {
   activeTab: ReportTab = 'Total Summary';
   isBrowser = false;
+  readonly isExporting = signal(false);
+  readonly exportError = signal('');
   tabs: { name: ReportTab; icon: string }[] = [
     { name: 'Total Summary', icon: 'grid_view' },
     { name: 'Water Temp', icon: 'water_drop' },
@@ -298,8 +300,63 @@ export class Report {
     this.selectedTank = tank;
   }
 
-  generateReport(): void {
-    window.print();
+  async generateReport(content: HTMLElement): Promise<void> {
+    if (!this.isBrowser || this.isExporting()) return;
+
+    this.isExporting.set(true);
+    this.exportError.set('');
+
+    try {
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
+
+      await document.fonts.ready;
+
+      const canvas = await html2canvas(content, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        ignoreElements: (element) => element.matches('mat-icon, .page-header-icon'),
+        onclone: (_document, report) => {
+          report.querySelectorAll<HTMLElement>('.kpi-section').forEach((section) => {
+            section.style.flexDirection = 'column';
+            section.style.alignItems = 'flex-start';
+            section.style.justifyContent = 'center';
+            section.style.gap = '5px';
+          });
+
+          report.querySelectorAll<HTMLElement>('.kpi-values strong').forEach((value) => {
+            value.style.fontSize = '15px';
+          });
+
+          report.querySelectorAll<HTMLElement>('.notification-message').forEach((message) => {
+            message.style.whiteSpace = 'normal';
+          });
+        },
+      });
+
+      const margin = 8;
+      const width = 277;
+      const height = (width * canvas.height) / canvas.width;
+      const pageWidth = width + margin * 2;
+      const pageHeight = height + margin * 2;
+
+      const pdf = new jsPDF({
+        unit: 'mm',
+        format: [pageWidth, pageHeight],
+        orientation: pageWidth >= pageHeight ? 'landscape' : 'portrait',
+        compress: true,
+      });
+
+      pdf.addImage(canvas, 'PNG', margin, margin, width, height);
+      pdf.save('cpf-performance-report.pdf');
+    } catch (error) {
+      console.error('Report PDF export failed.', error);
+      this.exportError.set('Unable to generate the PDF. Please try again.');
+    } finally {
+      this.isExporting.set(false);
+    }
   }
 
   viewAllWater(): void {
