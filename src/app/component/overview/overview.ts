@@ -1,7 +1,7 @@
 import { Subscription } from 'rxjs';
 import { afterNextRender, Component, DestroyRef, inject } from '@angular/core';
 import type { MqttClient } from 'mqtt';
-import { MqttService } from '../../../mqtt.service';
+import { MqttService } from '../../../services/mqtt.service';
 
 interface TemperatureSensor {
   name: string;

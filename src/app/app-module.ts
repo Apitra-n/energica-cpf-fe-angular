@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
@@ -29,6 +30,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { Login } from './component/login/login';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @NgModule({
   declarations: [
@@ -64,11 +66,12 @@ import { MatMenuModule } from '@angular/material/menu';
     MatRadioModule,
     MatButtonModule,
     MatMenuModule,
+    MatSnackBarModule,
     NgxEchartsModule.forRoot({
       echarts: () => import('echarts'),
     }),
   ],
-  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
+  providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(), provideHttpClient()],
   bootstrap: [App],
 })
 export class AppModule {}

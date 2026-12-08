@@ -84,7 +84,9 @@
           <p class="error" role="alert">{{ error() }}</p>
         }
 
-        <button class="sign-in" type="submit">Sign In</button>
+        <button class="sign-in" type="submit" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Signing In…' : 'Sign In' }}
+        </button>
       </form>
     </div>
   </section>

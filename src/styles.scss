@@ -114,3 +114,18 @@ select {
     outline: none;
   }
 }
+
+.cpf-toast-success,
+.cpf-toast-error {
+  --mat-snack-bar-container-shape: 8px;
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #fff;
+}
+
+.cpf-toast-success {
+  --mat-snack-bar-container-color: #10b981;
+}
+
+.cpf-toast-error {
+  --mat-snack-bar-container-color: #e40000;
+}
